@@ -2,6 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { globalErrorHandler } from "./middlewares/globalErrorHandler";
+import taskRouter from "./routes/task.routes";
 
 const app = express();
 app.use(cors());
@@ -13,6 +14,8 @@ app.get("/health", (req, res) => {
     status: "ok",
   });
 });
+
+app.use("/api/tasks", taskRouter);
 
 app.use(globalErrorHandler);
 
